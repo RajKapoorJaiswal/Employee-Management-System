@@ -20,7 +20,7 @@ pipeline {
 
                 git branch: 'main',
                     credentialsId: 'github-credentials',
-                    url: 'https://github.com/RajKapoorJaiswal/Employee-Management-System.git'
+                    url: 'https://github.com/rajkapoor-jaiswal/Employee-Management-System.git'
             }
         }
 
