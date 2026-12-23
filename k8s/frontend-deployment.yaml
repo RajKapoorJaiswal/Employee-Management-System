@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: peoplehub-frontend
+  namespace: rajevo-peoplehub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: peoplehub-frontend
+  template:
+    metadata:
+      labels:
+        app: peoplehub-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: rajevoprivatecompany-frontend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80

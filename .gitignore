@@ -29,3 +29,7 @@ backups/
 *.log
 .DS_Store
 Thumbs.db
+
+# Kubernetes secrets
+k8s/*secret*.yaml
+!k8s/backend-secret.example.yaml

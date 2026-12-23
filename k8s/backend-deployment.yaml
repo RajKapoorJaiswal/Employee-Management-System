@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: peoplehub-backend
+  namespace: rajevo-peoplehub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: peoplehub-backend
+  template:
+    metadata:
+      labels:
+        app: peoplehub-backend
+    spec:
+      containers:
+        - name: backend
+          image: rajevoprivatecompany-backend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: peoplehub-backend-secret
+          env:
+            - name: MYSQL_HOST
+              value: "192.168.0.101"
+            - name: UPLOAD_DIR
+              value: "uploads"
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/uploads
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: peoplehub-uploads-pvc
